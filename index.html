@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes scRise { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes scToast { from { opacity:0; transform: translate(-50%,10px); } to { opacity:1; transform:translate(-50%,0); } }
+.sc-scroll::-webkit-scrollbar { display:none; }
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#0b0b0d;border-radius:54px;padding:11px;box-shadow:0 40px 90px -30px rgba(30,20,10,.55), 0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 2px #26262a;position:relative;font-family:'Pretendard',sans-serif;">
+  <div style="position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#F4EFE7;color:#1C1917;">
+
+    <!-- status bar -->
+    <div style="position:absolute;top:0;left:0;right:0;height:52px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 30px;pointer-events:none;">
+      <div style="font-size:15px;font-weight:700;letter-spacing:.2px;padding-top:6px;">9:41</div>
+      <div style="display:flex;align-items:center;gap:6px;padding-top:6px;">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="#1C1917"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#1C1917" stroke-width="1.4"><path d="M1 4.2C3.2 2 5.7 1 8.5 1S13.8 2 16 4.2M3.4 6.7c1.4-1.3 3.2-2 5.1-2s3.7.7 5.1 2M5.9 9.1c.8-.7 1.7-1 2.6-1s1.8.3 2.6 1"/><circle cx="8.5" cy="10.6" r=".9" fill="#1C1917" stroke="none"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="#1C1917" stroke-opacity=".4"/><rect x="3" y="3" width="16" height="7" rx="1.5" fill="#1C1917"/><rect x="23.5" y="4.5" width="1.6" height="4" rx=".8" fill="#1C1917" fill-opacity=".4"/></svg>
+      </div>
+    </div>
+
+    <!-- scrolling content -->
+    <div class="sc-scroll" ref="{{ scrollRef }}" style="position:absolute;inset:0;overflow-y:auto;-ms-overflow-style:none;scrollbar-width:none;">
+
+      <!-- ============ HOME ============ -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+        <div style="min-height:100%;padding:64px 0 120px;animation:scRise .4s ease both;">
+
+          <!-- editorial -->
+          <sc-if value="{{ isEditorial }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:0 24px 6px;display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div style="font-size:13px;color:#9A9084;font-weight:600;">수요일, 7월 3일</div>
+                <div style="font-family:'Noto Serif KR',serif;font-size:27px;font-weight:600;line-height:1.25;margin-top:4px;">좋은 아침이에요,<br>지민님</div>
+              </div>
+              <div style="width:42px;height:42px;border-radius:50%;background:#C05E3B;color:#F4EFE7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;">지</div>
+            </div>
+
+            <div style="padding:20px 24px 8px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.4px;">이어서 읽기</div>
+            <sc-if value="{{ hasReading }}" hint-placeholder-val="{{ true }}">
+              <div onClick="{{ cont.open }}" style="margin:0 24px;background:#FFFFFF;border-radius:22px;padding:18px;display:flex;gap:16px;box-shadow:0 14px 34px -20px rgba(50,30,10,.5);cursor:pointer;" style-active="transform:scale(.985)">
+                <div style="width:88px;flex:none;aspect-ratio:2/3;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;padding:11px 10px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);background:{{ cont.coverBg }};color:{{ cont.coverFg }}">
+                  <div style="font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;line-height:1.25;">{{ cont.title }}</div>
+                  <div style="font-size:9.5px;opacity:.8;">{{ cont.author }}</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;">
+                  <div style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;line-height:1.3;">{{ cont.title }}</div>
+                  <div style="font-size:12.5px;color:#9A9084;margin-top:3px;">{{ cont.author }}</div>
+                  <div style="margin-top:auto;">
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#857C71;margin-bottom:6px;"><span>{{ cont.page }}p · {{ cont.progress }}%</span><span style="color:#C05E3B;font-weight:700;">기록 보기 →</span></div>
+                    <div style="height:6px;border-radius:6px;background:#EFE6DA;overflow:hidden;"><div style="height:100%;border-radius:6px;background:#C05E3B;width:{{ cont.progress }}%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noReading }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ goDiscover }}" style="margin:0 24px;background:#FFFFFF;border-radius:22px;padding:22px;text-align:center;box-shadow:0 14px 34px -20px rgba(50,30,10,.5);cursor:pointer;">
+                <div style="font-size:14px;font-weight:600;">읽는 중인 책이 없어요</div>
+                <div style="font-size:12.5px;color:#9A9084;margin-top:6px;">탐색에서 책을 찾아 읽는 중으로 등록해 보세요 →</div>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 24px 12px;">
+              <div style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;">당신을 위한 추천</div>
+              <div onClick="{{ goDiscover }}" style="font-size:12px;color:#C05E3B;font-weight:600;cursor:pointer;">더보기</div>
+            </div>
+            <div class="sc-scroll" style="display:flex;gap:14px;overflow-x:auto;padding:0 24px 4px;">
+              <sc-for list="{{ recommend }}" as="b" hint-placeholder-count="4">
+                <div onClick="{{ b.open }}" style="width:118px;flex:none;cursor:pointer;" style-active="transform:scale(.97)">
+                  <div style="aspect-ratio:2/3;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:13px 12px;box-shadow:0 12px 26px -14px rgba(0,0,0,.55);background:{{ b.coverBg }};color:{{ b.coverFg }}">
+                    <div style="font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;line-height:1.25;">{{ b.title }}</div>
+                    <div style="font-size:9.5px;opacity:.82;">{{ b.author }}</div>
+                  </div>
+                  <div style="font-size:12px;font-weight:600;margin-top:8px;line-height:1.3;">{{ b.title }}</div>
+                  <div style="font-size:11px;color:#9A9084;">{{ b.cat }} · ★ {{ b.rating }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding:26px 24px 12px;">
+              <div style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;">지금 인기 있는 책</div>
+            </div>
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:14px;">
+              <sc-for list="{{ popular }}" as="b" hint-placeholder-count="4">
+                <div onClick="{{ b.open }}" style="display:flex;gap:14px;align-items:center;cursor:pointer;" style-active="opacity:.6">
+                  <div style="font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:#D8CDBC;width:20px;flex:none;text-align:center;">{{ b.rank }}</div>
+                  <div style="width:52px;flex:none;aspect-ratio:2/3;border-radius:8px;display:flex;align-items:flex-end;padding:7px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ b.coverBg }};color:{{ b.coverFg }}"><div style="font-family:'Noto Serif KR',serif;font-size:9px;font-weight:600;line-height:1.2;">{{ b.title }}</div></div>
+                  <div style="flex:1;border-bottom:1px solid #E9E1D4;padding-bottom:14px;">
+                    <div style="font-size:14.5px;font-weight:600;">{{ b.title }}</div>
+                    <div style="font-size:12px;color:#9A9084;margin-top:2px;">{{ b.author }} · {{ b.cat }}</div>
+                    <div style="font-size:11.5px;color:#C05E3B;font-weight:600;margin-top:4px;">★ {{ b.rating }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- stats -->
+          <sc-if value="{{ isStats }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 24px 6px;">
+              <div style="font-size:13px;color:#9A9084;font-weight:600;">이번 주 독서</div>
+              <div style="font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;margin-top:4px;">꾸준함이 쌓이고<br>있어요, 지민님</div>
+            </div>
+
+            <div style="margin:18px 24px 0;background:#1C1917;color:#F4EFE7;border-radius:22px;padding:20px;display:flex;align-items:center;gap:18px;">
+              <div style="font-size:42px;">🔥</div>
+              <div style="flex:1;">
+                <div style="font-size:30px;font-weight:800;line-height:1;">12일 연속</div>
+                <div style="font-size:12.5px;opacity:.7;margin-top:6px;">매일 조금씩, 오늘도 이어가 볼까요?</div>
+              </div>
+            </div>
+
+            <div style="margin:16px 24px 0;display:flex;gap:14px;">
+              <div style="flex:1;background:#FFFFFF;border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:center;box-shadow:0 12px 28px -20px rgba(50,30,10,.5);">
+                <div style="width:96px;height:96px;border-radius:50%;background:conic-gradient(#C05E3B {{ goalDeg }}deg, #EFE6DA 0);display:flex;align-items:center;justify-content:center;">
+                  <div style="width:74px;height:74px;border-radius:50%;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <div style="font-size:22px;font-weight:800;">23</div>
+                    <div style="font-size:10.5px;color:#9A9084;">/ 40권</div>
+                  </div>
+                </div>
+                <div style="font-size:12px;font-weight:600;margin-top:12px;">2026 목표</div>
+              </div>
+              <div style="flex:1;background:#FFFFFF;border-radius:20px;padding:18px;box-shadow:0 12px 28px -20px rgba(50,30,10,.5);display:flex;flex-direction:column;">
+                <div style="font-size:12px;color:#9A9084;font-weight:600;">이번 주 완독</div>
+                <div style="font-family:'Noto Serif KR',serif;font-size:30px;font-weight:700;margin-top:6px;">2<span style="font-size:15px;color:#9A9084;">권</span></div>
+                <div style="font-size:11.5px;color:#857C71;margin-top:2px;">지난주보다 1권 더</div>
+                <div style="margin-top:auto;height:6px;border-radius:6px;background:#EFE6DA;overflow:hidden;"><div style="height:100%;background:#5E7566;width:66%;"></div></div>
+              </div>
+            </div>
+
+            <div style="margin:20px 24px 0;background:#FFFFFF;border-radius:20px;padding:18px;box-shadow:0 12px 28px -20px rgba(50,30,10,.5);">
+              <div style="font-size:13px;font-weight:700;margin-bottom:14px;">이번 주 독서 시간</div>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;height:96px;gap:8px;">
+                <sc-for list="{{ weekly }}" as="w" hint-placeholder-count="7">
+                  <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;">
+                    <div style="width:100%;border-radius:6px 6px 3px 3px;background:{{ w.color }};height:{{ w.h }}%;min-height:4px;"></div>
+                    <div style="font-size:10.5px;color:#9A9084;">{{ w.d }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding:22px 24px 12px;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;">읽는 중</div>
+            <sc-if value="{{ hasReading }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:0 24px;display:flex;flex-direction:column;gap:14px;">
+                <sc-for list="{{ reading }}" as="r" hint-placeholder-count="3">
+                  <div onClick="{{ r.open }}" style="display:flex;gap:13px;align-items:center;cursor:pointer;" style-active="opacity:.6">
+                    <div style="width:46px;flex:none;aspect-ratio:2/3;border-radius:7px;box-shadow:0 5px 12px -7px rgba(0,0,0,.5);background:{{ r.coverBg }};"></div>
+                    <div style="flex:1;">
+                      <div style="font-size:14px;font-weight:600;">{{ r.title }}</div>
+                      <div style="font-size:11.5px;color:#9A9084;margin:3px 0 6px;">{{ r.progress }}% · {{ r.page }}p</div>
+                      <div style="height:5px;border-radius:5px;background:#EFE6DA;overflow:hidden;"><div style="height:100%;background:#C05E3B;width:{{ r.progress }}%;"></div></div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noReading }}" hint-placeholder-val="{{ false }}"><div style="padding:0 24px;font-size:13px;color:#9A9084;">읽는 중인 책이 없어요.</div></sc-if>
+          </sc-if>
+
+          <!-- social -->
+          <sc-if value="{{ isSocial }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 24px 6px;display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div style="font-size:13px;color:#9A9084;font-weight:600;">친구들의 서재</div>
+                <div style="font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;margin-top:4px;">함께 읽는<br>즐거움</div>
+              </div>
+              <div style="width:42px;height:42px;border-radius:50%;background:#C05E3B;color:#F4EFE7;display:flex;align-items:center;justify-content:center;font-weight:700;">지</div>
+            </div>
+
+            <div style="padding:20px 24px 10px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">최근 활동</div>
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:2px;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="3">
+                <div onClick="{{ a.open }}" style="display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #E9E1D4;cursor:pointer;" style-active="opacity:.6">
+                  <div style="width:40px;height:40px;flex:none;border-radius:50%;background:#E4D9C6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#5E5348;">{{ a.avatar }}</div>
+                  <div style="flex:1;font-size:13px;line-height:1.4;"><b>{{ a.user }}</b><span style="color:#857C71;">{{ a.action }}</span><br><span style="color:#C05E3B;font-weight:600;">{{ a.book.title }}</span> <span style="color:#B4A996;font-size:11px;">· {{ a.time }}</span></div>
+                  <div style="width:32px;flex:none;aspect-ratio:2/3;border-radius:5px;background:{{ a.book.coverBg }};"></div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="padding:22px 24px 12px;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;">친구들이 읽는 책</div>
+            <div class="sc-scroll" style="display:flex;gap:14px;overflow-x:auto;padding:0 24px 4px;">
+              <sc-for list="{{ friendsReading }}" as="b" hint-placeholder-count="4">
+                <div onClick="{{ b.open }}" style="width:104px;flex:none;cursor:pointer;" style-active="transform:scale(.97)">
+                  <div style="aspect-ratio:2/3;border-radius:11px;display:flex;flex-direction:column;justify-content:space-between;padding:11px;box-shadow:0 10px 22px -14px rgba(0,0,0,.55);background:{{ b.coverBg }};color:{{ b.coverFg }}"><div style="font-family:'Noto Serif KR',serif;font-size:13px;font-weight:600;line-height:1.25;">{{ b.title }}</div><div style="font-size:9px;opacity:.8;">{{ b.author }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="padding:22px 24px 12px;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;">참여 중인 북클럽</div>
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ clubs }}" as="c" hint-placeholder-count="2">
+                <div onClick="{{ c.open }}" style="background:#FFFFFF;border-radius:18px;padding:15px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 28px -22px rgba(50,30,10,.5);cursor:pointer;" style-active="transform:scale(.99)">
+                  <div style="width:44px;flex:none;aspect-ratio:2/3;border-radius:7px;background:{{ c.book.coverBg }};"></div>
+                  <div style="flex:1;"><div style="font-size:14px;font-weight:700;">{{ c.name }}</div><div style="font-size:11.5px;color:#9A9084;margin-top:3px;">멤버 {{ c.members }}명 · {{ c.book.title }}</div></div>
+                  <div style="font-size:12px;font-weight:600;color:#C05E3B;background:#F3E7DF;padding:7px 12px;border-radius:20px;">열기</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+        </div>
+      </sc-if>
+
+      <!-- ============ DISCOVER / SEARCH ============ -->
+      <sc-if value="{{ isDiscover }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:64px 0 120px;animation:scRise .4s ease both;">
+          <div style="padding:0 24px;font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;">탐색</div>
+          <div style="margin:16px 24px 0;background:#FFFFFF;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 22px -16px rgba(50,30,10,.5);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B4A996" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="제목, 저자로 검색" style="border:none;outline:none;background:transparent;font-family:'Pretendard',sans-serif;font-size:14.5px;color:#1C1917;width:100%;">
+          </div>
+
+          <!-- search results -->
+          <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:18px 24px 6px;font-size:12.5px;color:#9A9084;font-weight:600;">'{{ query }}' 검색 결과</div>
+            <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 24px;display:flex;flex-direction:column;gap:16px;">
+                <sc-for list="{{ results }}" as="b" hint-placeholder-count="3">
+                  <div style="display:flex;gap:14px;align-items:center;">
+                    <div onClick="{{ b.open }}" style="width:52px;flex:none;aspect-ratio:2/3;border-radius:7px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ b.coverBg }};color:{{ b.coverFg }};display:flex;align-items:flex-end;padding:6px;cursor:pointer;"><div style="font-family:'Noto Serif KR',serif;font-size:8.5px;font-weight:600;line-height:1.2;">{{ b.title }}</div></div>
+                    <div style="flex:1;">
+                      <div onClick="{{ b.open }}" style="font-size:14.5px;font-weight:600;cursor:pointer;">{{ b.title }}</div>
+                      <div style="font-size:12px;color:#9A9084;margin:2px 0 9px;">{{ b.author }} · ★ {{ b.rating }}</div>
+                      <div style="display:flex;gap:8px;">
+                        <div onClick="{{ b.toggleReading }}" style="font-size:12px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;background:{{ b.readBg }};color:{{ b.readFg }};" style-active="transform:scale(.94)">{{ b.readLabel }}</div>
+                        <div onClick="{{ b.toggleWant }}" style="font-size:13px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;background:{{ b.wantBg }};color:{{ b.wantFg }};" style-active="transform:scale(.94)">{{ b.wantIcon }} 읽고 싶은</div>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:30px 24px;text-align:center;color:#9A9084;font-size:13.5px;">검색 결과가 없어요.</div>
+            </sc-if>
+          </sc-if>
+
+          <!-- default discover -->
+          <sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+            <div class="sc-scroll" style="display:flex;gap:9px;overflow-x:auto;padding:18px 24px 4px;">
+              <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+                <div style="flex:none;padding:9px 16px;border-radius:22px;background:#EAE1D2;font-size:13px;font-weight:600;color:#5E5348;" style-active="background:#C05E3B;color:#fff">{{ c }}</div>
+              </sc-for>
+            </div>
+
+            <div style="padding:22px 24px 12px;font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;">에디터의 선택</div>
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:14px;">
+              <sc-for list="{{ editors }}" as="b" hint-placeholder-count="3">
+                <div onClick="{{ b.open }}" style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;box-shadow:0 14px 30px -22px rgba(50,30,10,.5);cursor:pointer;" style-active="transform:scale(.99)">
+                  <div style="width:96px;flex:none;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:{{ b.coverBg }};color:{{ b.coverFg }}"><div style="font-family:'Noto Serif KR',serif;font-size:16px;font-weight:600;line-height:1.25;">{{ b.title }}</div><div style="font-size:9.5px;opacity:.82;">{{ b.author }}</div></div>
+                  <div style="flex:1;padding:15px 16px;"><div style="font-size:11px;color:#C05E3B;font-weight:700;">{{ b.cat }}</div><div style="font-size:15px;font-weight:700;margin:3px 0 6px;">{{ b.title }}</div><div style="font-size:12px;color:#857C71;line-height:1.5;">{{ b.blurb }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="padding:24px 24px 12px;font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;">이번 주 급상승</div>
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:14px;">
+              <sc-for list="{{ popular }}" as="b" hint-placeholder-count="4">
+                <div onClick="{{ b.open }}" style="display:flex;gap:14px;align-items:center;cursor:pointer;" style-active="opacity:.6">
+                  <div style="font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:#D8CDBC;width:20px;flex:none;text-align:center;">{{ b.rank }}</div>
+                  <div style="width:48px;flex:none;aspect-ratio:2/3;border-radius:7px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ b.coverBg }};"></div>
+                  <div style="flex:1;border-bottom:1px solid #E9E1D4;padding-bottom:14px;"><div style="font-size:14.5px;font-weight:600;">{{ b.title }}</div><div style="font-size:12px;color:#9A9084;margin-top:2px;">{{ b.author }} · ★ {{ b.rating }}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ============ LIBRARY ============ -->
+      <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:64px 0 120px;animation:scRise .4s ease both;">
+          <div style="padding:0 24px;font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;">내 서재</div>
+
+          <!-- habit card -->
+          <div style="margin:18px 24px 0;background:#1C1917;color:#F4EFE7;border-radius:22px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><div style="font-size:12px;opacity:.6;">연속 기록</div><div style="font-size:26px;font-weight:800;margin-top:2px;">🔥 12일</div></div>
+              <div style="text-align:right;"><div style="font-size:12px;opacity:.6;">올해 완독</div><div style="font-size:26px;font-weight:800;margin-top:2px;">23권</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;height:56px;gap:7px;margin-top:18px;">
+              <sc-for list="{{ weekly }}" as="w" hint-placeholder-count="7">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                  <div style="width:100%;border-radius:5px;background:#C05E3B;opacity:.9;height:{{ w.h }}%;min-height:3px;"></div>
+                  <div style="font-size:9.5px;opacity:.55;">{{ w.d }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- segmented control -->
+          <div style="margin:20px 24px 0;background:#EAE1D2;border-radius:14px;padding:4px;display:flex;">
+            <sc-for list="{{ libTabs }}" as="t" hint-placeholder-count="4">
+              <div onClick="{{ t.go }}" style="flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:8px 0;border-radius:11px;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.shadow }};">{{ t.label }}</div>
+            </sc-for>
+          </div>
+
+          <!-- reading -->
+          <sc-if value="{{ libReading }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ hasReading }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:16px;">
+                <sc-for list="{{ reading }}" as="r" hint-placeholder-count="3">
+                  <div style="background:#FFFFFF;border-radius:18px;padding:15px;display:flex;gap:14px;box-shadow:0 12px 28px -22px rgba(50,30,10,.5);">
+                    <div onClick="{{ r.open }}" style="width:56px;flex:none;aspect-ratio:2/3;border-radius:8px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ r.coverBg }};cursor:pointer;"></div>
+                    <div style="flex:1;display:flex;flex-direction:column;">
+                      <div style="font-size:14.5px;font-weight:700;">{{ r.title }}</div>
+                      <div style="font-size:11.5px;color:#9A9084;margin:2px 0 8px;">{{ r.author }}</div>
+                      <div style="margin-top:auto;display:flex;align-items:center;gap:10px;">
+                        <div style="flex:1;height:6px;border-radius:6px;background:#EFE6DA;overflow:hidden;"><div style="height:100%;background:#C05E3B;width:{{ r.progress }}%;"></div></div>
+                        <div style="font-size:11px;color:#857C71;font-weight:600;">{{ r.progress }}%</div>
+                      </div>
+                      <div onClick="{{ r.markFinished }}" style="margin-top:11px;background:#5E7566;color:#F4EFE7;font-size:12.5px;font-weight:600;text-align:center;padding:9px;border-radius:12px;cursor:pointer;" style-active="opacity:.8">✓ 다 읽음</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noReading }}" hint-placeholder-val="{{ false }}"><div style="padding:34px 24px;text-align:center;color:#9A9084;font-size:13.5px;">읽는 중인 책이 없어요.<br>탐색에서 등록해 보세요.</div></sc-if>
+          </sc-if>
+
+          <!-- want -->
+          <sc-if value="{{ libWant }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ hasWant }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:18px 24px 0;display:flex;flex-direction:column;gap:14px;">
+                <sc-for list="{{ wantList }}" as="b" hint-placeholder-count="3">
+                  <div style="display:flex;gap:14px;align-items:center;">
+                    <div onClick="{{ b.open }}" style="width:50px;flex:none;aspect-ratio:2/3;border-radius:7px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ b.coverBg }};cursor:pointer;"></div>
+                    <div style="flex:1;"><div onClick="{{ b.open }}" style="font-size:14.5px;font-weight:600;cursor:pointer;">{{ b.title }}</div><div style="font-size:12px;color:#9A9084;margin:2px 0 8px;">{{ b.author }}</div>
+                      <div style="display:flex;gap:8px;">
+                        <div onClick="{{ b.toggleReading }}" style="font-size:12px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;background:#F3E7DF;color:#C05E3B;" style-active="transform:scale(.94)">+ 읽는 중</div>
+                        <div onClick="{{ b.toggleWant }}" style="font-size:12px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;background:#EFE9DE;color:#9A9084;" style-active="transform:scale(.94)">삭제</div>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noWant }}" hint-placeholder-val="{{ false }}"><div style="padding:34px 24px;text-align:center;color:#9A9084;font-size:13.5px;">읽고 싶은 책이 없어요.<br>♡ 를 눌러 담아보세요.</div></sc-if>
+          </sc-if>
+
+          <!-- finished -->
+          <sc-if value="{{ libFinished }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ hasFinished }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:18px 24px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px;">
+                <sc-for list="{{ finishedList }}" as="b" hint-placeholder-count="6">
+                  <div onClick="{{ b.open }}" style="cursor:pointer;" style-active="transform:scale(.96)">
+                    <div style="position:relative;aspect-ratio:2/3;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;padding:10px 9px;box-shadow:0 8px 18px -12px rgba(0,0,0,.5);background:{{ b.coverBg }};color:{{ b.coverFg }}">
+                      <div style="font-family:'Noto Serif KR',serif;font-size:11.5px;font-weight:600;line-height:1.2;">{{ b.title }}</div>
+                      <div style="font-size:8px;opacity:.8;">{{ b.author }}</div>
+                      <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:#5E7566;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">✓</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noFinished }}" hint-placeholder-val="{{ false }}"><div style="padding:34px 24px;text-align:center;color:#9A9084;font-size:13.5px;">아직 다 읽은 책이 없어요.</div></sc-if>
+          </sc-if>
+
+          <!-- records: excerpts + reviews -->
+          <sc-if value="{{ libRecords }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:20px 24px 8px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">내 발췌</div>
+            <sc-if value="{{ hasExcerpts }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 24px;display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ myExcerpts }}" as="e" hint-placeholder-count="3">
+                  <div onClick="{{ e.open }}" style="background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);cursor:pointer;border-left:3px solid #C05E3B;">
+                    <div style="font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:1.7;color:#2A2620;">“{{ e.text }}”</div>
+                    <div style="font-size:11.5px;color:#9A9084;margin-top:10px;">— {{ e.book.title }} · {{ e.book.author }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noExcerpts }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 24px 4px;color:#9A9084;font-size:13px;">저장한 발췌가 없어요. 책 상세에서 남겨보세요.</div></sc-if>
+
+            <div style="padding:24px 24px 8px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">내 후기</div>
+            <sc-if value="{{ hasReviews }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 24px;display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ myReviews }}" as="r" hint-placeholder-count="2">
+                  <div onClick="{{ r.open }}" style="background:#FFFFFF;border-radius:16px;padding:16px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);cursor:pointer;display:flex;gap:13px;">
+                    <div style="width:42px;flex:none;aspect-ratio:2/3;border-radius:6px;background:{{ r.book.coverBg }};"></div>
+                    <div style="flex:1;"><div style="display:flex;justify-content:space-between;align-items:center;"><div style="font-size:13.5px;font-weight:700;">{{ r.book.title }}</div><div style="color:#C05E3B;font-size:12px;letter-spacing:1px;">{{ r.stars }}</div></div><div style="font-size:13px;line-height:1.6;color:#4A433A;margin-top:6px;">{{ r.text }}</div></div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ noReviews }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 24px 4px;color:#9A9084;font-size:13px;">작성한 후기가 없어요. 책 상세에서 남겨보세요.</div></sc-if>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ============ COMMUNITY ============ -->
+      <sc-if value="{{ isCommunity }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:64px 0 120px;animation:scRise .4s ease both;">
+          <div style="padding:0 24px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;">커뮤니티</div>
+            <div style="width:38px;height:38px;border-radius:50%;background:#EAE1D2;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E5348" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+
+          <!-- 내 북클럽 strip -->
+          <div style="padding:18px 24px 10px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">내 북클럽</div>
+          <div class="sc-scroll" style="display:flex;gap:12px;overflow-x:auto;padding:0 24px 4px;">
+            <sc-for list="{{ clubs }}" as="c" hint-placeholder-count="2">
+              <div onClick="{{ c.open }}" style="width:212px;flex:none;background:#FFFFFF;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 28px -22px rgba(50,30,10,.5);cursor:pointer;" style-active="transform:scale(.98)">
+                <div style="width:44px;flex:none;aspect-ratio:2/3;border-radius:7px;box-shadow:0 5px 12px -7px rgba(0,0,0,.5);background:{{ c.book.coverBg }};"></div>
+                <div style="flex:1;min-width:0;"><div style="font-size:13.5px;font-weight:700;line-height:1.3;">{{ c.name }}</div><div style="font-size:11px;color:#9A9084;margin-top:3px;">멤버 {{ c.members }}명</div><div style="font-size:11px;color:#C05E3B;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.book.title }} 함께 읽는 중</div></div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- 전체 / 팔로잉 -->
+          <div style="margin:16px 24px 4px;background:#EAE1D2;border-radius:12px;padding:4px;display:flex;">
+            <sc-for list="{{ commTabs }}" as="t" hint-placeholder-count="2">
+              <div onClick="{{ t.go }}" style="flex:1;text-align:center;font-size:13px;font-weight:700;padding:8px 0;border-radius:9px;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.shadow }};">{{ t.label }}</div>
+            </sc-for>
+          </div>
+
+          <!-- feed -->
+          <div style="padding:14px 24px 0;display:flex;flex-direction:column;gap:16px;">
+            <sc-for list="{{ feed }}" as="p" hint-placeholder-count="3">
+              <div style="background:#FFFFFF;border-radius:22px;padding:18px;box-shadow:0 14px 32px -24px rgba(50,30,10,.5);">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <div style="width:40px;height:40px;border-radius:50%;background:#E4D9C6;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5E5348;">{{ p.avatar }}</div>
+                  <div style="flex:1;"><div style="font-size:13px;line-height:1.35;"><b>{{ p.user }}</b><span style="color:#857C71;">{{ p.actionLabel }}</span></div><div style="font-size:11px;color:#B4A996;margin-top:1px;">{{ p.time }}</div></div>
+                </div>
+                <sc-if value="{{ p.isExcerpt }}" hint-placeholder-val="{{ false }}"><div style="border-left:3px solid #C05E3B;padding-left:14px;margin-top:14px;font-family:'Noto Serif KR',serif;font-size:15px;line-height:1.85;color:#2A2620;">“{{ p.text }}”</div></sc-if>
+                <sc-if value="{{ p.isReview }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;"><div style="color:#C05E3B;font-size:13px;letter-spacing:1px;">{{ p.stars }}</div><div style="font-size:13.5px;line-height:1.65;color:#3A342D;margin-top:6px;">{{ p.text }}</div></div></sc-if>
+                <sc-if value="{{ p.isFinished }}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;"><span style="display:inline-block;background:#E4EBE4;color:#4F6B57;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;">✓ 완독 · {{ p.stars }}</span><div style="font-size:13.5px;line-height:1.65;color:#3A342D;margin-top:9px;">{{ p.text }}</div></div></sc-if>
+                <div onClick="{{ p.open }}" style="display:flex;gap:11px;align-items:center;margin-top:14px;background:#FAF6EF;border-radius:13px;padding:9px 11px;cursor:pointer;" style-active="background:#F2EADF">
+                  <div style="width:36px;flex:none;aspect-ratio:2/3;border-radius:5px;box-shadow:0 4px 10px -6px rgba(0,0,0,.45);background:{{ p.book.coverBg }};"></div>
+                  <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:600;">{{ p.book.title }}</div><div style="font-size:11px;color:#9A9084;">{{ p.book.author }}</div></div>
+                  <div style="font-size:11.5px;color:#C05E3B;font-weight:700;white-space:nowrap;">보기 →</div>
+                </div>
+                <div style="display:flex;gap:20px;margin-top:14px;padding-top:13px;border-top:1px solid #EFE6DA;color:#857C71;font-size:12.5px;font-weight:600;">
+                  <div onClick="{{ p.toggleLike }}" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:{{ p.heartColor }};" style-active="transform:scale(.9)"><svg width="17" height="17" viewBox="0 0 24 24" fill="{{ p.heartFill }}" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.2-8.3A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.7C19 15.6 12 20 12 20Z"/></svg>{{ p.likeCount }}</div>
+                  <div style="display:flex;align-items:center;gap:6px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.8A8 8 0 1 1 21 12Z"/></svg>{{ p.comments }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ PROFILE ============ -->
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:64px 0 120px;animation:scRise .4s ease both;">
+          <div style="padding:8px 24px 0;display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div style="width:82px;height:82px;border-radius:50%;background:#C05E3B;color:#F4EFE7;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;">지</div>
+            <div style="font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600;margin-top:12px;">김지민</div>
+            <div style="font-size:13px;color:#9A9084;">@jimin.reads · 팔로워 128</div>
+          </div>
+
+          <div style="margin:22px 24px 0;background:#FFFFFF;border-radius:20px;padding:20px;display:flex;box-shadow:0 12px 28px -22px rgba(50,30,10,.5);">
+            <div style="flex:1;text-align:center;"><div style="font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;">{{ finishedCount }}</div><div style="font-size:11px;color:#9A9084;margin-top:3px;">읽은 책</div></div>
+            <div style="width:1px;background:#EFE6DA;"></div>
+            <div style="flex:1;text-align:center;"><div style="font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;">{{ excerptCount }}</div><div style="font-size:11px;color:#9A9084;margin-top:3px;">발췌</div></div>
+            <div style="width:1px;background:#EFE6DA;"></div>
+            <div style="flex:1;text-align:center;"><div style="font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;">{{ reviewCount }}</div><div style="font-size:11px;color:#9A9084;margin-top:3px;">후기</div></div>
+          </div>
+
+          <div style="padding:24px 24px 10px;font-size:13px;font-weight:700;color:#9A9084;">설정</div>
+          <div style="margin:0 24px;background:#FFFFFF;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);">
+            <sc-for list="{{ settings }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:14px;padding:15px 17px;border-bottom:1px solid #F1EADD;" style-active="background:#FAF6EF">
+                <div style="font-size:18px;">{{ s.icon }}</div>
+                <div style="flex:1;font-size:14px;font-weight:500;">{{ s.label }}</div>
+                <div style="font-size:12.5px;color:#B4A996;">{{ s.value }}</div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CBBFAD" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ============ CLUB DETAIL ============ -->
+      <sc-if value="{{ isClub }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:0 0 120px;animation:scRise .35s ease both;">
+          <div style="position:relative;padding:76px 24px 26px;background:{{ selClub.book.coverBg }};overflow:hidden;color:#F4EFE7;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.5));"></div>
+            <div style="position:relative;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:1px;opacity:.85;">북클럽</div>
+              <div style="font-family:'Noto Serif KR',serif;font-size:25px;font-weight:600;margin-top:6px;line-height:1.25;">{{ selClub.name }}</div>
+              <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.5;">{{ selClub.desc }}</div>
+              <div style="font-size:12px;opacity:.8;margin-top:12px;">멤버 {{ selClub.members }}명 · 진행 중</div>
+            </div>
+          </div>
+
+          <div style="padding:20px 24px 8px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">함께 읽는 책</div>
+          <div onClick="{{ selClub.book.open }}" style="margin:0 24px;background:#FFFFFF;border-radius:18px;padding:15px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 28px -22px rgba(50,30,10,.5);cursor:pointer;" style-active="transform:scale(.99)">
+            <div style="width:52px;flex:none;aspect-ratio:2/3;border-radius:8px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);background:{{ selClub.book.coverBg }};"></div>
+            <div style="flex:1;"><div style="font-size:14.5px;font-weight:700;">{{ selClub.book.title }}</div><div style="font-size:12px;color:#9A9084;margin-top:2px;">{{ selClub.book.author }}</div></div>
+            <div style="font-size:11.5px;color:#C05E3B;font-weight:700;">상세 →</div>
+          </div>
+
+          <div style="padding:22px 24px 10px;font-size:13px;font-weight:700;color:#9A9084;letter-spacing:.3px;">멤버</div>
+          <div style="padding:0 24px;display:flex;gap:-8px;align-items:center;">
+            <sc-for list="{{ clubMembers }}" as="m" hint-placeholder-count="6">
+              <div style="width:38px;height:38px;border-radius:50%;background:#E4D9C6;border:2px solid #F4EFE7;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#5E5348;margin-right:-8px;">{{ m }}</div>
+            </sc-for>
+            <div style="width:38px;height:38px;border-radius:50%;background:#EAE1D2;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#857C71;margin-left:14px;">+{{ selClub.extra }}</div>
+          </div>
+
+          <div style="padding:24px 24px 12px;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;">클럽 대화</div>
+          <sc-if value="{{ hasClubFeed }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:14px;">
+              <sc-for list="{{ clubFeed }}" as="p" hint-placeholder-count="2">
+                <div style="background:#FFFFFF;border-radius:20px;padding:16px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#E4D9C6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#5E5348;">{{ p.avatar }}</div>
+                    <div style="flex:1;"><div style="font-size:13px;"><b>{{ p.user }}</b><span style="color:#857C71;">{{ p.actionLabel }}</span></div><div style="font-size:11px;color:#B4A996;">{{ p.time }}</div></div>
+                  </div>
+                  <div style="font-size:13.5px;line-height:1.65;color:#3A342D;margin-top:10px;">{{ p.text }}</div>
+                  <div style="display:flex;gap:18px;margin-top:12px;color:#857C71;font-size:12px;font-weight:600;">
+                    <div onClick="{{ p.toggleLike }}" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:{{ p.heartColor }};" style-active="transform:scale(.9)"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{ p.heartFill }}" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9.2-8.3A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.7C19 15.6 12 20 12 20Z"/></svg>{{ p.likeCount }}</div>
+                    <div style="display:flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.8A8 8 0 1 1 21 12Z"/></svg>{{ p.comments }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noClubFeed }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 24px;color:#9A9084;font-size:13px;">아직 대화가 없어요. 첫 이야기를 남겨보세요.</div></sc-if>
+        </div>
+      </sc-if>
+
+      <!-- ============ BOOK DETAIL ============ -->
+      <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+        <div style="min-height:100%;padding:0 0 130px;animation:scRise .35s ease both;">
+          <div style="position:relative;padding:74px 24px 30px;background:{{ sel.coverBg }};overflow:hidden;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.35));"></div>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
+              <div style="width:130px;aspect-ratio:2/3;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);background:{{ sel.coverBg }};color:{{ sel.coverFg }};filter:brightness(1.06);"><div style="font-family:'Noto Serif KR',serif;font-size:19px;font-weight:600;line-height:1.25;">{{ sel.title }}</div><div style="font-size:11px;opacity:.85;">{{ sel.author }}</div></div>
+            </div>
+          </div>
+
+          <div style="padding:22px 24px 0;text-align:center;">
+            <div style="font-family:'Noto Serif KR',serif;font-size:23px;font-weight:600;">{{ sel.title }}</div>
+            <div style="font-size:14px;color:#857C71;margin-top:4px;">{{ sel.author }}</div>
+            <div style="display:flex;justify-content:center;gap:22px;margin-top:16px;">
+              <div style="text-align:center;"><div style="font-size:16px;font-weight:700;color:#C05E3B;">★ {{ sel.rating }}</div><div style="font-size:10.5px;color:#B4A996;margin-top:2px;">평점</div></div>
+              <div style="width:1px;background:#E9E1D4;"></div>
+              <div style="text-align:center;"><div style="font-size:16px;font-weight:700;">{{ sel.pages }}</div><div style="font-size:10.5px;color:#B4A996;margin-top:2px;">페이지</div></div>
+              <div style="width:1px;background:#E9E1D4;"></div>
+              <div style="text-align:center;"><div style="font-size:16px;font-weight:700;">{{ sel.cat }}</div><div style="font-size:10.5px;color:#B4A996;margin-top:2px;">분류</div></div>
+            </div>
+          </div>
+
+          <!-- status toggles -->
+          <div style="display:flex;gap:9px;padding:22px 24px 0;">
+            <div onClick="{{ sel.toggleReading }}" style="flex:1;text-align:center;font-size:13px;font-weight:700;padding:13px 0;border-radius:14px;cursor:pointer;background:{{ sel.readChipBg }};color:{{ sel.readChipFg }};" style-active="transform:scale(.97)">{{ sel.readChipLabel }}</div>
+            <div onClick="{{ sel.toggleWant }}" style="flex:1;text-align:center;font-size:13px;font-weight:700;padding:13px 0;border-radius:14px;cursor:pointer;background:{{ sel.wantChipBg }};color:{{ sel.wantChipFg }};" style-active="transform:scale(.97)">{{ sel.wantChipLabel }}</div>
+            <div onClick="{{ sel.toggleFinished }}" style="flex:1;text-align:center;font-size:13px;font-weight:700;padding:13px 0;border-radius:14px;cursor:pointer;background:{{ sel.finChipBg }};color:{{ sel.finChipFg }};" style-active="transform:scale(.97)">{{ sel.finChipLabel }}</div>
+          </div>
+
+          <div style="padding:26px 24px 8px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;">소개</div>
+          <div style="padding:0 24px;font-size:14px;line-height:1.75;color:#4A433A;">{{ sel.blurb }} 페이지를 넘길수록 인물들의 마음이 조금씩 선명해지고, 마지막 장을 덮은 뒤에도 오래 남는 여운이 있는 작품입니다.</div>
+
+          <!-- my review -->
+          <div style="padding:26px 24px 8px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;">내 후기</div>
+          <div style="margin:0 24px;background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);">
+            <div style="display:flex;gap:6px;">
+              <sc-for list="{{ starList }}" as="st" hint-placeholder-count="5">
+                <div onClick="{{ st.set }}" style="font-size:24px;line-height:1;cursor:pointer;color:{{ st.color }};" style-active="transform:scale(.85)">★</div>
+              </sc-for>
+            </div>
+            <textarea value="{{ rvText }}" onChange="{{ onRvText }}" placeholder="이 책에 대한 생각을 남겨보세요" style="width:100%;box-sizing:border-box;margin-top:12px;border:1px solid #EAE1D2;border-radius:12px;padding:12px;font-family:'Pretendard',sans-serif;font-size:13.5px;line-height:1.6;color:#2A2620;resize:none;height:76px;outline:none;background:#FCFAF5;"></textarea>
+            <div onClick="{{ saveReview }}" style="margin-top:10px;background:#1C1917;color:#F4EFE7;text-align:center;font-size:13px;font-weight:700;padding:11px;border-radius:12px;cursor:pointer;" style-active="opacity:.82">후기 저장</div>
+          </div>
+
+          <!-- excerpts -->
+          <div style="padding:26px 24px 8px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;">발췌</div>
+          <div style="margin:0 24px;background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);">
+            <textarea value="{{ exDraft }}" onChange="{{ onExDraft }}" placeholder="기억하고 싶은 문장을 옮겨 적어보세요" style="width:100%;box-sizing:border-box;border:1px solid #EAE1D2;border-radius:12px;padding:12px;font-family:'Noto Serif KR',serif;font-size:13.5px;line-height:1.7;color:#2A2620;resize:none;height:64px;outline:none;background:#FCFAF5;"></textarea>
+            <div onClick="{{ addExcerpt }}" style="margin-top:10px;background:#F3E7DF;color:#C05E3B;text-align:center;font-size:13px;font-weight:700;padding:11px;border-radius:12px;cursor:pointer;" style-active="transform:scale(.98)">+ 발췌 추가</div>
+            <sc-if value="{{ hasSelExcerpts }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ selExcerpts }}" as="e" hint-placeholder-count="1">
+                  <div style="border-left:3px solid #C05E3B;padding:2px 0 2px 12px;font-family:'Noto Serif KR',serif;font-size:13.5px;line-height:1.7;color:#2A2620;">“{{ e.text }}”</div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- 이 책의 후기 · 토론 -->
+          <div style="padding:26px 24px 8px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;">이 책의 후기 · 토론</div>
+          <sc-if value="{{ hasDiscussion }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 24px;display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ discussion }}" as="d" hint-placeholder-count="2">
+                <div style="background:#FFFFFF;border-radius:16px;padding:15px;box-shadow:0 12px 28px -24px rgba(50,30,10,.5);">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:34px;height:34px;border-radius:50%;background:#E4D9C6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#5E5348;">{{ d.avatar }}</div>
+                    <div style="flex:1;"><div style="font-size:13px;font-weight:700;">{{ d.user }}</div><div style="font-size:10.5px;color:#B4A996;">{{ d.time }}</div></div>
+                    <div style="color:#C05E3B;font-size:12px;letter-spacing:1px;">{{ d.stars }}</div>
+                  </div>
+                  <div style="font-size:13px;line-height:1.65;color:#3A342D;margin-top:9px;">{{ d.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noDiscussion }}" hint-placeholder-val="{{ false }}"><div style="padding:2px 24px 4px;color:#9A9084;font-size:13px;line-height:1.6;">아직 남겨진 후기가 없어요.<br>위에서 첫 후기를 남겨보세요.</div></sc-if>
+
+          <div style="padding:26px 24px 12px;font-family:'Noto Serif KR',serif;font-size:17px;font-weight:600;">함께 읽으면 좋은 책</div>
+          <div class="sc-scroll" style="display:flex;gap:14px;overflow-x:auto;padding:0 24px;">
+            <sc-for list="{{ similar }}" as="b" hint-placeholder-count="4">
+              <div onClick="{{ b.open }}" style="width:96px;flex:none;cursor:pointer;" style-active="transform:scale(.97)">
+                <div style="aspect-ratio:2/3;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-shadow:0 10px 22px -14px rgba(0,0,0,.55);background:{{ b.coverBg }};color:{{ b.coverFg }}"><div style="font-family:'Noto Serif KR',serif;font-size:12px;font-weight:600;line-height:1.2;">{{ b.title }}</div><div style="font-size:8px;opacity:.8;">{{ b.author }}</div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <!-- toast -->
+    <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;bottom:104px;left:50%;transform:translateX(-50%);z-index:50;background:#1C1917;color:#F4EFE7;font-size:13px;font-weight:600;padding:11px 20px;border-radius:22px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);white-space:nowrap;animation:scToast .25s ease both;">{{ toast }}</div>
+    </sc-if>
+
+    <!-- back button -->
+    <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ back }}" style="position:absolute;top:46px;left:20px;z-index:40;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.3);cursor:pointer;" style-active="transform:scale(.9)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1917" stroke-width="2.4"><path d="m15 6-6 6 6 6"/></svg>
+      </div>
+    </sc-if>
+
+    <!-- tab bar -->
+    <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;bottom:0;left:0;right:0;z-index:35;padding:8px 14px 26px;background:linear-gradient(180deg,rgba(244,239,231,0),rgba(244,239,231,.92) 34%);">
+        <div style="background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-radius:26px;padding:9px 8px;display:flex;justify-content:space-around;box-shadow:0 10px 30px -12px rgba(50,30,10,.35), inset 0 0 0 1px rgba(255,255,255,.6);">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+            <div onClick="{{ t.go }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;cursor:pointer;color:{{ t.color }};" style-active="transform:scale(.9)">
+              <div style="width:24px;height:24px;">{{ t.icon }}</div>
+              <div style="font-size:10px;font-weight:600;">{{ t.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;homeVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;editorial&quot;,&quot;stats&quot;,&quot;social&quot;],&quot;default&quot;:&quot;editorial&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    tab: 'home', stack: [],
+    reading: [ {id:2,progress:62,page:165}, {id:6,progress:30,page:104}, {id:4,progress:15,page:79} ],
+    want: [5,3,11],
+    finished: [12,1,7],
+    reviews: {
+      '12': { rating:5, text:'문장 하나하나가 오래 남는다. 다 읽고 한참을 그대로 앉아 있었다.' },
+      '1':  { rating:4, text:'지친 밤에 읽기 좋은, 조용하고 다정한 위로 같은 책.' },
+    },
+    excerpts: [
+      { bookId:12, text:'우리는 그날의 목소리를 오래도록 잊지 못할 것이다.' },
+      { bookId:6,  text:'혼돈에 이름을 붙이는 순간, 세계는 조금 견딜 만해진다.' },
+      { bookId:2,  text:'느끼지 못한다고 해서, 사랑하지 않는 것은 아니었다.' },
+    ],
+    query: '', libTab: 'reading', commTab: 'all', liked: {},
+    exDraft: '', rvText: '', rvRating: 0, toast: '',
+  };
+
+  allBooks() {
+    return [
+      { id:1, title:'불편한 편의점', author:'김호연', coverBg:'#2E4A3D', coverFg:'#EDE6D6', cat:'소설', pages:268, rating:4.6, blurb:'서울역 노숙자와 편의점에서 벌어지는 따뜻한 밤의 이야기.' },
+      { id:2, title:'아몬드', author:'손원평', coverBg:'#B0553A', coverFg:'#F5E9DF', cat:'소설', pages:267, rating:4.7, blurb:'감정을 느끼지 못하는 소년이 세상과 사람을 배워가는 성장 서사.' },
+      { id:3, title:'달러구트 꿈 백화점', author:'이미예', coverBg:'#26364A', coverFg:'#E5E9EF', cat:'판타지', pages:300, rating:4.4, blurb:'잠든 사람만 들어갈 수 있는, 꿈을 파는 신비한 백화점.' },
+      { id:4, title:'파친코', author:'이민진', coverBg:'#6B2B2F', coverFg:'#F0DEDC', cat:'소설', pages:528, rating:4.8, blurb:'재일 한국인 4대에 걸친 삶을 그린 대서사시.' },
+      { id:5, title:'미드나잇 라이브러리', author:'매트 헤이그', coverBg:'#2C5551', coverFg:'#DDEDE9', cat:'소설', pages:416, rating:4.5, blurb:'삶과 죽음 사이, 무한한 가능성으로 채워진 도서관.' },
+      { id:6, title:'물고기는 존재하지 않는다', author:'룰루 밀러', coverBg:'#414A54', coverFg:'#E4E8EC', cat:'과학', pages:348, rating:4.6, blurb:'혼돈 속에서 의미를 찾아가는 과학과 사랑의 기록.' },
+      { id:7, title:'여행의 이유', author:'김영하', coverBg:'#C08A2E', coverFg:'#241A08', cat:'에세이', pages:216, rating:4.3, blurb:'떠남과 돌아옴에 대한 아홉 편의 사유.' },
+      { id:8, title:'시선으로부터,', author:'정세랑', coverBg:'#4A2F45', coverFg:'#EFE2EC', cat:'소설', pages:340, rating:4.5, blurb:'제사 대신 여행을 떠난 한 가족의 이야기.' },
+      { id:9, title:'세이노의 가르침', author:'세이노', coverBg:'#2A2724', coverFg:'#E9E2D6', cat:'자기계발', pages:736, rating:4.4, blurb:'피와 땀으로 쓴 인생과 부에 관한 원칙.' },
+      { id:10, title:'트렌드 코리아 2026', author:'김난도', coverBg:'#9C4A2C', coverFg:'#F3E3D9', cat:'경제', pages:456, rating:4.1, blurb:'올해를 관통할 열 가지 소비 트렌드.' },
+      { id:11, title:'완전한 행복', author:'정유정', coverBg:'#26302A', coverFg:'#DCE4DE', cat:'스릴러', pages:500, rating:4.2, blurb:'완벽을 향한 집착이 불러온 서늘한 파국.' },
+      { id:12, title:'소년이 온다', author:'한강', coverBg:'#6E7563', coverFg:'#1C2117', cat:'소설', pages:216, rating:4.8, blurb:'1980년 봄, 그날의 목소리들을 되살린 소설.' },
+    ];
+  }
+  find(id){ return this.allBooks().find(b => b.id === +id); }
+  stars(n){ return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+
+  deco(b){
+    const s = this.state;
+    const isReading = s.reading.some(r => r.id === b.id);
+    const isWant = s.want.includes(b.id);
+    const isFinished = s.finished.includes(b.id);
+    return {
+      ...b, isReading, isWant, isFinished,
+      open: () => this.openBook(b.id),
+      toggleReading: () => this.toggleReading(b.id),
+      toggleWant: () => this.toggleWant(b.id),
+      toggleFinished: () => this.toggleFinished(b.id),
+      readLabel: isReading ? '✓ 읽는 중' : '+ 읽는 중',
+      readBg: isReading ? '#E4EBE4' : '#F3E7DF',
+      readFg: isReading ? '#4F6B57' : '#C05E3B',
+      wantIcon: isWant ? '♥' : '♡',
+      wantBg: isWant ? '#F3E1DA' : '#EFE9DE',
+      wantFg: isWant ? '#C05E3B' : '#9A9084',
+      readChipLabel: isReading ? '✓ 읽는 중' : '읽는 중',
+      readChipBg: isReading ? '#C05E3B' : '#EFE9DE', readChipFg: isReading ? '#fff' : '#5E5348',
+      wantChipLabel: isWant ? '♥ 담김' : '♡ 읽고 싶은',
+      wantChipBg: isWant ? '#F3E1DA' : '#EFE9DE', wantChipFg: isWant ? '#C05E3B' : '#5E5348',
+      finChipLabel: isFinished ? '✓ 읽음' : '읽음',
+      finChipBg: isFinished ? '#5E7566' : '#EFE9DE', finChipFg: isFinished ? '#fff' : '#5E5348',
+    };
+  }
+  byIds(ids){ return ids.map(id => this.deco(this.find(id))); }
+
+  goTab(t){ this.setState({ tab:t, stack:[] }); this.top(); }
+  goLibTab(t){ this.setState({ libTab:t }); }
+  goCommTab(t){ this.setState({ commTab:t }); }
+  openClub(id){ this.setState(s => ({ stack:[...s.stack, {type:'club', id}] })); this.top(); }
+  toggleLike(id){ this.setState(s => ({ liked: { ...s.liked, [id]: !s.liked[id] } })); }
+  openBook(id){
+    const rv = this.state.reviews[id];
+    this.setState(s => ({ stack:[...s.stack, {type:'detail', id:+id}], exDraft:'', rvText: rv?rv.text:'', rvRating: rv?rv.rating:0 }));
+    this.top();
+  }
+  back(){ this.setState(s => ({ stack: s.stack.slice(0,-1) })); this.top(); }
+  top(){ const el = this._scroll; if (el) el.scrollTop = 0; }
+
+  toast(msg){
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast:'' }), 1700);
+  }
+  toggleReading(id){
+    id = +id;
+    this.setState(s => {
+      if (s.reading.some(r => r.id === id)) return { reading: s.reading.filter(r => r.id !== id) };
+      return { reading: [{ id, progress:0, page:0 }, ...s.reading], want: s.want.filter(w => w !== id) };
+    });
+    this.toast(this.state.reading.some(r=>r.id===id) ? '읽는 중에서 뺐어요' : '읽는 중에 추가했어요');
+  }
+  toggleWant(id){
+    id = +id;
+    const has = this.state.want.includes(id);
+    this.setState(s => ({ want: has ? s.want.filter(w => w !== id) : [id, ...s.want] }));
+    this.toast(has ? '읽고 싶은 책에서 뺐어요' : '읽고 싶은 책에 담았어요');
+  }
+  toggleFinished(id){
+    id = +id;
+    const has = this.state.finished.includes(id);
+    this.setState(s => has
+      ? { finished: s.finished.filter(f => f !== id) }
+      : { finished: [id, ...s.finished], reading: s.reading.filter(r => r.id !== id), want: s.want.filter(w => w !== id) });
+    this.toast(has ? '읽은 책에서 뺐어요' : '읽은 책으로 저장했어요');
+  }
+  markFinished(id){
+    id = +id;
+    this.setState(s => ({ finished: s.finished.includes(id) ? s.finished : [id, ...s.finished], reading: s.reading.filter(r => r.id !== id), want: s.want.filter(w => w !== id) }));
+    this.toast('읽은 책으로 저장했어요');
+  }
+  onQuery(e){ this.setState({ query: e.target.value }); }
+  onExDraft(e){ this.setState({ exDraft: e.target.value }); }
+  onRvText(e){ this.setState({ rvText: e.target.value }); }
+  setRating(n){ this.setState({ rvRating: n }); }
+  addExcerpt(id){
+    const t = (this.state.exDraft || '').trim();
+    if (!t) return;
+    this.setState(s => ({ excerpts: [{ bookId:+id, text:t }, ...s.excerpts], exDraft:'' }));
+    this.toast('발췌를 저장했어요');
+  }
+  saveReview(id){
+    const text = (this.state.rvText || '').trim();
+    const rating = this.state.rvRating || 0;
+    if (!text && !rating) return;
+    this.setState(s => ({ reviews: { ...s.reviews, [id]: { rating, text } } }));
+    this.toast('후기를 저장했어요');
+  }
+
+  renderVals(){
+    const s = this.state;
+    const top = s.stack[s.stack.length - 1];
+    const view = top ? top.type : s.tab;
+    const hv = this.props.homeVariant || 'editorial';
+
+    const reading = s.reading.map(r => {
+      const b = this.find(r.id);
+      return { ...this.deco(b), progress:r.progress, page:r.page, markFinished:()=>this.markFinished(r.id) };
+    });
+    const wantList = s.want.map(id => this.deco(this.find(id)));
+    const finishedList = s.finished.map(id => this.deco(this.find(id)));
+    const myExcerpts = s.excerpts.map(e => ({ ...e, book:this.find(e.bookId), open:()=>this.openBook(e.bookId) }));
+    const myReviews = Object.keys(s.reviews).map(id => { const r=s.reviews[id]; return { book:this.find(id), rating:r.rating, text:r.text, stars:this.stars(r.rating), open:()=>this.openBook(id) }; });
+
+    const popular = this.byIds([4,9,1,12]).map((b,i)=>({ ...b, rank:i+1 }));
+    const weeklyRaw = [ {d:'월',m:32},{d:'화',m:48},{d:'수',m:0},{d:'목',m:56},{d:'금',m:41},{d:'토',m:72},{d:'일',m:34} ];
+    const max = 72;
+    const weekly = weeklyRaw.map(w => ({ d:w.d, h: Math.round((w.m/max)*100), color: w.m===0 ? '#EFE6DA' : '#C05E3B' }));
+
+    const activity = [
+      { avatar:'서', user:'서연', action:'님이 다 읽었어요', id:12, time:'2시간 전' },
+      { avatar:'준', user:'준호', action:'님이 읽기 시작했어요', id:2, time:'5시간 전' },
+      { avatar:'하', user:'하늘', action:'님이 별점을 남겼어요', id:4, time:'어제' },
+      { avatar:'민', user:'민재', action:'님이 서재에 담았어요', id:6, time:'어제' },
+    ].map(a => ({ ...a, book:this.find(a.id), open:()=>this.openBook(a.id) }));
+
+    const clubMembersPool = ['서','준','하','민','영','우','수','진'];
+    const clubs = [
+      { id:'c1', name:'금요일의 소설 클럽', members:24, bookId:4, desc:'매주 금요일 밤, 한 편의 소설을 함께 읽어요.' },
+      { id:'c2', name:'과학책 함께 읽기', members:12, bookId:6, desc:'어려운 과학책도 같이 읽으면 끝까지 갈 수 있어요.' },
+    ].map(c => ({ ...c, book:this.deco(this.find(c.bookId)), open:()=>this.openClub(c.id), extra: Math.max(0, c.members-6) }));
+
+    const decoPost = (p) => {
+      const liked = !!s.liked[p.id];
+      return { ...p, book: this.deco(this.find(p.bookId)),
+        isReview: p.type==='review', isExcerpt: p.type==='excerpt', isFinished: p.type==='finished',
+        actionLabel: p.type==='review' ? '님이 후기를 남겼어요' : p.type==='excerpt' ? '님이 문장에 밑줄을 그었어요' : '님이 완독했어요',
+        stars: this.stars(p.rating || 0),
+        liked, likeCount: p.baseLikes + (liked?1:0),
+        heartColor: liked ? '#C05E3B' : '#857C71', heartFill: liked ? '#C05E3B' : 'none',
+        toggleLike: ()=>this.toggleLike(p.id), open: ()=>this.openBook(p.bookId) };
+    };
+    const allPosts = [
+      { id:'p1', user:'이서연', avatar:'서', type:'review', bookId:12, rating:5, text:'문장 하나하나가 오래 남는다. 마지막 장을 덮고 한참을 그대로 앉아 있었다.', baseLikes:42, comments:8, time:'2시간 전', following:true },
+      { id:'p2', user:'박준호', avatar:'준', type:'excerpt', bookId:2, text:'느끼지 못한다고 해서, 사랑하지 않는 것은 아니었다.', baseLikes:31, comments:5, time:'4시간 전', following:true },
+      { id:'p3', user:'김하늘', avatar:'하', type:'finished', bookId:4, rating:5, text:'4대에 걸친 이야기를 다 읽고 나니 마음이 묵직하다. 올해의 책.', baseLikes:18, comments:2, time:'6시간 전', following:false, clubId:'c1' },
+      { id:'p4', user:'정우진', avatar:'우', type:'excerpt', bookId:5, text:'후회는 언제나, 살아보지 않은 삶을 향한다.', baseLikes:22, comments:4, time:'어제', following:true },
+      { id:'p5', user:'김민지', avatar:'민', type:'review', bookId:6, rating:4, text:'과학책인데 소설처럼 읽힌다. 후반부에서 예상 못한 방향으로 뭉클해졌다.', baseLikes:27, comments:3, time:'어제', following:false, clubId:'c2' },
+      { id:'p6', user:'한서영', avatar:'영', type:'finished', bookId:8, rating:4, text:'가족이라는 말이 이렇게 넓을 수 있구나. 따뜻하게 완독했다.', baseLikes:15, comments:1, time:'2일 전', following:false },
+      { id:'p7', user:'박준호', avatar:'준', type:'review', bookId:4, rating:5, text:'금요일 클럽에서 함께 읽는 중. 3부가 특히 좋았다는 얘기가 많았다.', baseLikes:12, comments:6, time:'2일 전', following:true, clubId:'c1' },
+    ].map(decoPost);
+    const feed = s.commTab==='following' ? allPosts.filter(p=>p.following) : allPosts;
+    const commTabs = [ {key:'all',label:'전체'}, {key:'following',label:'팔로잉'} ].map(t => ({ ...t, go:()=>this.goCommTab(t.key), bg: s.commTab===t.key?'#FFFFFF':'transparent', fg: s.commTab===t.key?'#1C1917':'#8A8177', shadow: s.commTab===t.key?'0 3px 8px -4px rgba(50,30,10,.4)':'none' }));
+
+    const settings = [
+      { icon:'🎯', label:'2026 독서 목표', value:'40권' },
+      { icon:'🔔', label:'읽기 리마인더', value:'매일 21:00' },
+      { icon:'🌙', label:'다크 모드', value:'시스템' },
+      { icon:'☁️', label:'백업 및 동기화', value:'' },
+      { icon:'ℹ️', label:'앱 정보', value:'v2.4' },
+    ];
+
+    // detail
+    const detailId = (top && top.type==='detail') ? top.id : 2;
+    const sel = this.deco(this.find(detailId));
+    const discussion = allPosts.filter(p => p.bookId === detailId);
+    const clubId = (top && top.type==='club') ? top.id : null;
+    const selClub = clubId ? clubs.find(c => c.id === clubId) : clubs[0];
+    const clubFeed = clubId ? allPosts.filter(p => p.clubId === clubId) : [];
+    const clubMembers = clubMembersPool.slice(0, 6);
+    const selExcerpts = top ? s.excerpts.filter(e => e.bookId === top.id) : [];
+    const starList = [1,2,3,4,5].map(n => ({ n, set:()=>this.setRating(n), color: n <= s.rvRating ? '#C05E3B' : '#DED2BE' }));
+
+    // library segmented
+    const libDefs = [ {key:'reading',label:'읽는 중'}, {key:'want',label:'읽고 싶은'}, {key:'finished',label:'읽은 책'}, {key:'records',label:'내 기록'} ];
+    const libTabs = libDefs.map(t => ({ ...t, go:()=>this.goLibTab(t.key),
+      bg: s.libTab===t.key ? '#FFFFFF' : 'transparent',
+      fg: s.libTab===t.key ? '#1C1917' : '#8A8177',
+      shadow: s.libTab===t.key ? '0 3px 8px -4px rgba(50,30,10,.4)' : 'none' }));
+
+    // tabs
+    const ico = (paths) => React.createElement('svg', {width:'100%',height:'100%',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.9,strokeLinecap:'round',strokeLinejoin:'round'}, paths);
+    const icons = {
+      home: ico([React.createElement('path',{key:1,d:'M3 10.5 12 3l9 7.5'}), React.createElement('path',{key:2,d:'M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5'})]),
+      discover: ico([React.createElement('circle',{key:1,cx:11,cy:11,r:7}), React.createElement('path',{key:2,d:'m20 20-3.2-3.2'})]),
+      library: ico([React.createElement('path',{key:1,d:'M12 6c-1.5-1-4-1.5-6-1.5S3 5 3 5v13s1-.5 3-.5 4.5.5 6 1.5'}), React.createElement('path',{key:2,d:'M12 6c1.5-1 4-1.5 6-1.5S21 5 21 5v13s-1-.5-3-.5-4.5.5-6 1.5V6Z'})]),
+      community: ico([React.createElement('path',{key:1,d:'M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.8A8 8 0 1 1 21 12Z'})]),
+      profile: ico([React.createElement('circle',{key:1,cx:12,cy:8,r:4}), React.createElement('path',{key:2,d:'M4 21a8 8 0 0 1 16 0'})]),
+    };
+    const tabDefs = [
+      { key:'home', label:'홈', icon:icons.home },
+      { key:'discover', label:'탐색', icon:icons.discover },
+      { key:'library', label:'서재', icon:icons.library },
+      { key:'community', label:'커뮤니티', icon:icons.community },
+      { key:'profile', label:'프로필', icon:icons.profile },
+    ];
+    const tabs = tabDefs.map(t => ({ ...t, color: (view===t.key && s.stack.length===0) ? '#C05E3B' : '#B4A996', go:()=>this.goTab(t.key) }));
+
+    const q = (s.query || '').trim();
+    const results = q ? this.allBooks().filter(b => (b.title+b.author).toLowerCase().includes(q.toLowerCase())).map(b => this.deco(b)) : [];
+
+    return {
+      scrollRef: (el) => { this._scroll = el; },
+      isHome: view==='home', isDiscover: view==='discover', isLibrary: view==='library',
+      isCommunity: view==='community', isProfile: view==='profile', isDetail: view==='detail', isClub: view==='club',
+      isEditorial: hv==='editorial', isStats: hv==='stats', isSocial: hv==='social',
+      showTabs: view!=='detail' && view!=='club', showBack: view==='detail' || view==='club',
+      showToast: !!s.toast, toast: s.toast,
+
+      cont: reading[0], hasReading: reading.length>0, noReading: reading.length===0,
+      reading, wantList, finishedList,
+      hasWant: wantList.length>0, noWant: wantList.length===0,
+      hasFinished: finishedList.length>0, noFinished: finishedList.length===0,
+      myExcerpts, myReviews,
+      hasExcerpts: myExcerpts.length>0, noExcerpts: myExcerpts.length===0,
+      hasReviews: myReviews.length>0, noReviews: myReviews.length===0,
+
+      recommend: this.byIds([5,8,3,11]), popular, editors: this.byIds([6,12,4]),
+      categories: ['전체','소설','에세이','자기계발','과학','경제','판타지','스릴러'],
+      weekly, activity, clubs, feed, commTabs, settings,
+      selClub, clubFeed, clubMembers, hasClubFeed: clubFeed.length>0, noClubFeed: clubFeed.length===0,
+      discussion, hasDiscussion: discussion.length>0, noDiscussion: discussion.length===0,
+      friendsReading: this.byIds([3,8,5,1]), similar: this.byIds([1,5,3,8]),
+      goalDeg: Math.round(23/40*360),
+
+      query: s.query, onQuery:(e)=>this.onQuery(e),
+      hasQuery: q.length>0, noQuery: q.length===0,
+      results, hasResults: results.length>0, noResults: q.length>0 && results.length===0,
+
+      libTabs, libReading: s.libTab==='reading', libWant: s.libTab==='want',
+      libFinished: s.libTab==='finished', libRecords: s.libTab==='records',
+
+      sel, selExcerpts, hasSelExcerpts: selExcerpts.length>0,
+      starList, rvText: s.rvText, exDraft: s.exDraft,
+      onRvText:(e)=>this.onRvText(e), onExDraft:(e)=>this.onExDraft(e),
+      saveReview:()=>this.saveReview(top?top.id:null), addExcerpt:()=>this.addExcerpt(top?top.id:null),
+
+      finishedCount: s.finished.length, excerptCount: s.excerpts.length, reviewCount: Object.keys(s.reviews).length,
+
+      back:()=>this.back(), goDiscover:()=>this.goTab('discover'), tabs,
+    };
+  }
+}
+</script>
+</body>
+</html>
